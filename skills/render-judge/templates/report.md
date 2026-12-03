@@ -5,6 +5,12 @@
 ## What I see (before reading the maker's report)
 {five plain sentences: subject, framing, light, materials, atmosphere}
 
+## Physics and motion
+Frames judged: {n} at {dt} s steps. motion.py region: {roi}
+
+| Rule | Status | Evidence (frames, region, measured vs expected) | Fix |
+|---|---|---|---|
+
 ## Brief audit
 
 | # | Item (checkable) | Requested | Delivered | Maker claimed | Error type | Evidence |
@@ -24,6 +30,7 @@ Summary: N items, X ok, Y execution errors, Z false claims, W prompt errors.
 | 5. Camera | | | |
 | 6. Atmosphere and depth | | | |
 | 7. Color and tone | | | |
+| 8. Motion and physics | | | |
 
 ## Fixes, in order of impact
 1. **{what}** in **{where}**: {how}. Next render should show: {check}.

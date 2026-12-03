@@ -51,3 +51,12 @@ the next render.
 - Tonemap once per AA sample: `tonemapAgX` (or `tonemapACES`), then `linearToSrgb`, then `ditherTPDF`.
 - Color separation: warm and cool sources stay distinct; blend colors in Oklab (`mixOklab`) to avoid muddy mixes.
 - Saturation: real night scenes are mostly desaturated with a few saturated accents.
+
+## 8. Motion and physics
+- Falling particles: scroll the particle coordinate itself, p.y += fallSpeed * time, then take the cell id; do not animate only an offset inside a fixed cell. For a seamless loop of length L, choose fallSpeed so fallSpeed * L is a whole number of cells, and wrap ids with mod.
+- Speed by depth: give each particle layer a virtual distance; screen speed and size scale with 1/distance.
+- Depth test: compare each layer's virtual distance with the scene depth at that pixel, so particles pass behind near geometry.
+- Visibility: keep a faint base visibility in dark areas and multiply by local light inside lamp and window cones; do not gate particles to zero outside light.
+- Wind: one shared wind vector (slowly varying with time) drives rain angle, snow sway, smoke and flags.
+- Ripples: rain rings on water/puddles appear at hashed positions, expand and fade over a short life tied to time.
+- Steady light: derive any flicker from a deliberate source (neon, fire); never let global exposure depend on per-frame noise.

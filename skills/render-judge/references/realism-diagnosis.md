@@ -1,6 +1,6 @@
 # Realism diagnosis: why a render looks fake
 
-Go through all seven causes for every image. Mark each one: `clear`, `present`, `severe`.
+Go through all eight causes for every image. Mark each one: `clear`, `present`, `severe`.
 For each `present` or `severe`, name where in the frame and what you see.
 These apply to any generated visual: shader, 3D render, AI image, video frame.
 
@@ -60,6 +60,11 @@ ratios in the render.
 Real cameras add: slight vignette, grain, depth of field, lens bloom around bright points,
 a chosen exposure that lets some areas fall to black.
 
+**The flat-depth trap.** A long telephoto from far away, at eye level, with nothing near the
+camera, compresses everything into cut-out layers. No material or lighting fix rescues it.
+Check camera distance, height and focal length first. Fix by raising or moving the camera,
+shortening the lens, and adding a foreground anchor within the first tens of metres.
+
 ## 6. Atmosphere and depth
 
 | Symptom | What it means |
@@ -82,12 +87,19 @@ Measure: `depth.near_over_far_contrast` (should be clearly above 1 for outdoor d
 
 Measure: `tone.pct_clipped`, `tone.pct_near_black`, `colorfulness`.
 
+## 8. Motion and physics
+
+Anything that moves must move like the real thing: precipitation falls and travels, wind is
+shared, light is steady, loops do not jump, near things shift more than far things.
+Use `references/physics-checklist.md` and `scripts/motion.py`. A still frame can look
+right while the clip is wrong; never mark this cause `clear` from one frame.
+
 ## Severity guide
 
 - `severe`: a viewer notices it in the first second; it alone makes the image read as fake.
 - `present`: noticeable on a second look.
 - `clear`: no issue found.
 
-Fix `severe` items first, in the order 1, 4, 6, 2, 3, 5, 7. Light and proportion carry more
+Fix `severe` items first, in the order 5 (camera), 8 (motion), 1, 4, 6, 2, 3, 7. Light and proportion carry more
 realism than detail; adding micro detail to a badly lit scene makes it look like a detailed
 toy.
