@@ -7,6 +7,9 @@ one. Add it to your coding agent, and after the agent renders, the judge:
 1. **Checks physics and motion**: does precipitation fall and travel, is wind shared, does
    light touch the surfaces near it, do reflections sit under their sources, do near things
    shift more than far things, does the loop jump? Measured across frames, not guessed from one.
+   For rain, snow, fog, night city, overcast and sunset scenes it checks what must be true in
+   the real world (snow settles on surfaces that face up, wet asphalt reflects lights as
+   vertical streaks, fog contrast falls off with distance, and so on).
 2. **Audits the brief**: what was requested, what was delivered, and what the agent *claimed*
    it delivered. Separates prompt errors, execution errors, false claims, and features that
    exist in the code but cannot be seen.
@@ -69,6 +72,7 @@ skills/render-judge/
   references/realism-diagnosis.md  seven causes of the fake look, symptoms, severity
   references/glsl-fixes.md         fixes per cause for GLSL shaders
   references/physics-checklist.md gravity, wind, light, reflections, parallax, loops, with real values
+  references/weather-profiles.md  rain, snow, fog, night city, overcast, sunset: what must be true
   scripts/measure.py               tone, detail, edges, depth, line direction, regions
   scripts/motion.py                particle travel vs jitter, speed, direction, flicker, loop seam
   templates/report.md              report format

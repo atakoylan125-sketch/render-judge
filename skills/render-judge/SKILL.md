@@ -3,7 +3,8 @@ name: render-judge
 description: >-
   Independent judge for agent-built 3D worlds: shaders, Blender, Three.js, Unity, Unreal scenes,
   stills and moving clips. Checks that the world obeys physics (gravity, wind, light, reflections,
-  parallax, atmosphere, loops), audits the output against the brief and against the building
+  parallax, atmosphere, loops) and real weather and light conditions (rain, snow, fog, night city,
+  overcast, sunset), audits the output against the brief and against the building
   agent's own report (requested / delivered / claimed), diagnoses why it looks like clay, and
   writes fixes the building agent can apply, then re-checks. Use after an agent delivers a render,
   frame sequence or clip, when an agent says "verified" or "captured", when a scene looks flat,
@@ -45,6 +46,8 @@ skip the claim column.
    `python3 scripts/motion.py <frames...> --dt <seconds> [--roi <region>] [--px-per-m N] [--loop]`
    on the frame sequence, with a region where moving particles are easy to see (usually the
    sky). If only one frame exists, mark motion rules `not checkable` and ask for frames.
+   When the brief names a weather or time of day (rain, snow, fog, night, overcast, sunset),
+   also check every line of the matching profile in `references/weather-profiles.md`.
 4. **Audit the brief.** Follow `references/audit-protocol.md`: split the brief into checkable
    items, then fill the table Requested / Delivered / Claimed / Error type, with evidence.
 5. **Diagnose realism.** Follow `references/realism-diagnosis.md`: go through the eight
