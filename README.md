@@ -9,7 +9,9 @@ one. Add it to your coding agent, and after the agent renders, the judge:
    shift more than far things, does the loop jump? Measured across frames, not guessed from one.
    For rain, snow, fog, night city, overcast and sunset scenes it checks what must be true in
    the real world (snow settles on surfaces that face up, wet asphalt reflects lights as
-   vertical streaks, fog contrast falls off with distance, and so on).
+   vertical streaks, fog contrast falls off with distance, and so on). Beyond fixed lists, it
+   derives consequences from whatever is in your scene: a passing lit train must throw moving
+   light on the platform and puddles, heavy rain must mean dense streaks and ringed puddles.
 2. **Audits the brief**: what was requested, what was delivered, and what the agent *claimed*
    it delivered. Separates prompt errors, execution errors, false claims, and features that
    exist in the code but cannot be seen.
@@ -73,6 +75,7 @@ skills/render-judge/
   references/glsl-fixes.md         fixes per cause for GLSL shaders
   references/physics-checklist.md gravity, wind, light, reflections, parallax, loops, with real values
   references/weather-profiles.md  rain, snow, fog, night city, overcast, sunset: what must be true
+  references/derive-consequences.md  derive what must follow from each light, mover and weather in the scene
   scripts/measure.py               tone, detail, edges, depth, line direction, regions
   scripts/motion.py                particle travel vs jitter, speed, direction, flicker, loop seam
   templates/report.md              report format

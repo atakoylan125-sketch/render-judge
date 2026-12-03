@@ -4,7 +4,8 @@ description: >-
   Independent judge for agent-built 3D worlds: shaders, Blender, Three.js, Unity, Unreal scenes,
   stills and moving clips. Checks that the world obeys physics (gravity, wind, light, reflections,
   parallax, atmosphere, loops) and real weather and light conditions (rain, snow, fog, night city,
-  overcast, sunset), audits the output against the brief and against the building
+  overcast, sunset), and derives what must follow from whatever is in the scene (moving lights,
+  vehicles, wind, rain intensity), audits the output against the brief and against the building
   agent's own report (requested / delivered / claimed), diagnoses why it looks like clay, and
   writes fixes the building agent can apply, then re-checks. Use after an agent delivers a render,
   frame sequence or clip, when an agent says "verified" or "captured", when a scene looks flat,
@@ -39,28 +40,33 @@ skip the claim column.
 1. **Look first.** Describe the image in five plain sentences before reading any report:
    subject, framing, light, materials, atmosphere. This stops the maker's report from
    steering what you see.
-2. **Measure.** Run `python3 scripts/measure.py <output> [--ref <reference>] [--roi name:x0,x1,y0,y1]`.
+2. **Derive consequences.** Follow `references/derive-consequences.md`: list every light
+   source, moving thing, surface and weather in the scene, and write what the real world
+   would make happen because of each (a passing lit train throws moving light patches on the
+   platform and puddles; heavy rain means dense streaks, ringed puddles and faded distance).
+   These lines join the brief items in the audit.
+3. **Measure.** Run `python3 scripts/measure.py <output> [--ref <reference>] [--roi name:x0,x1,y0,y1]`.
    Use regions for the subjects the brief cares about (the hero object, the sky, the
    foreground). Numbers support your eyes; they never replace them.
-3. **Check physics and motion.** Follow `references/physics-checklist.md`. Run
+4. **Check physics and motion.** Follow `references/physics-checklist.md`. Run
    `python3 scripts/motion.py <frames...> --dt <seconds> [--roi <region>] [--px-per-m N] [--loop]`
    on the frame sequence, with a region where moving particles are easy to see (usually the
    sky). If only one frame exists, mark motion rules `not checkable` and ask for frames.
    When the brief names a weather or time of day (rain, snow, fog, night, overcast, sunset),
    also check every line of the matching profile in `references/weather-profiles.md`.
-4. **Audit the brief.** Follow `references/audit-protocol.md`: split the brief into checkable
+5. **Audit the brief.** Follow `references/audit-protocol.md`: split the brief into checkable
    items, then fill the table Requested / Delivered / Claimed / Error type, with evidence.
-5. **Diagnose realism.** Follow `references/realism-diagnosis.md`: go through the eight
+6. **Diagnose realism.** Follow `references/realism-diagnosis.md`: go through the eight
    causes of the fake look, mark which ones are present, and where in the frame.
-6. **Prescribe.** For each failure, write one fix the maker can apply. Be specific: what to
+7. **Prescribe.** For each failure, write one fix the maker can apply. Be specific: what to
    change, where, and what the result should look like. For GLSL, name the technique or
    library function (see `references/glsl-fixes.md`). Order fixes by visual impact.
    When the user wants the fixes applied, write them as one complete revision prompt the
    building agent can take as is, with a proof check per fix. After the next render, judge
    again and say which fixes landed.
-7. **Compare** (two versions only). State which is closer to the brief and why, item by item.
+8. **Compare** (two versions only). State which is closer to the brief and why, item by item.
    Never average scores across versions.
-8. **Verdict.** One of: SHIP, FIX THEN SHIP, REWORK. One sentence why.
+9. **Verdict.** One of: SHIP, FIX THEN SHIP, REWORK. One sentence why.
 
 ## Report format
 

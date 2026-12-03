@@ -5,6 +5,11 @@
 ## What I see (before reading the maker's report)
 {five plain sentences: subject, framing, light, materials, atmosphere}
 
+## Derived consequences
+
+| Item in scene | Consequence | Status | Evidence | Fix |
+|---|---|---|---|---|
+
 ## Physics and motion
 Frames judged: {n} at {dt} s steps. motion.py region: {roi}
 
