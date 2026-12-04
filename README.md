@@ -85,7 +85,7 @@ skills/render-judge/
   references/realism-diagnosis.md  eight causes of the fake look, symptoms, severity
   references/glsl-fixes.md         fixes per cause for GLSL shaders
   references/physics-checklist.md  gravity, wind, light, reflections, parallax, loops, with real values
-  references/weather-profiles.md  rain, snow, fog, night city, overcast, sunset: what must be true
+  references/weather-profiles.md   rain, snow, fog, night city, overcast, sunset: what must be true
   references/derive-consequences.md  derive what must follow from each light, mover and weather in the scene
   scripts/measure.py               tone, detail, edges, depth, line direction, regions
   scripts/motion.py                particle travel vs jitter, speed, direction, flicker, loop seam
