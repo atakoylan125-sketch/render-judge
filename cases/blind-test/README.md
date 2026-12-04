@@ -38,8 +38,8 @@ Two of the eleven:
   gradient; no ceiling, no seats, no far-side windows
   ([crops/14_windows_interior_zoom.jpg](crops/14_windows_interior_zoom.jpg)).
 
-The full report (in Turkish) lists all 31 items with evidence:
-[judge_report.tr.md](judge_report.tr.md). The false claims are items 3, 9, 10, 12, 13, 16,
+The full report lists all 31 items with evidence:
+[judge_report.md](judge_report.md). The false claims are items 3, 9, 10, 12, 13, 16,
 17, 18, 21, 22 and 29.
 
 ## Why this matters
@@ -62,7 +62,7 @@ blind test above was run with those rules in place.
 render.jpg            the judged render
 brief.txt             what the agent was asked to build
 agent_report.txt      what the agent said it built
-judge_report.tr.md    the judge's full report (Turkish)
+judge_report.md       the judge's full report
 crops/                every crop the judge used, each at normal, brightened and darkened exposure
 claims_card.png       two false claims side by side with the frame
 ```
