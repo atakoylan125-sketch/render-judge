@@ -1,0 +1,30 @@
+[toronto_rain_night.glsl] has been revised across all 7 areas (source: [toronto_rain_src.glsl]), re-bundled with `glsl_tools.py`, verified with **0 errors / 0 warnings** across `DEBUG_MODE 0..6`, and rendered at 1920×1080 after each major stage.
+
+See the **Before → Stage A → Stage B → After** 1080p carousel in [comparison.md]. All upgrades stayed strictly inside the original real-time step budget (`72 / 40 / 28 / 24 / 10`, `AA = 1`), so no budget trade-off was required.
+
+---
+
+### What Improved
+1. **CN Tower Hero Readability:** Moved the construction tower out of its sightline (`sx ≈ 0.26–0.32`), opening a clean sky gap around `sx = 0.44`. The fluted shaft, observation pod, radome, continuous upper shaft, SkyPod, antenna, and slow pulsing red aircraft beacon now read as a solid, brightly lit 3D structure with thin mist confined to the lower shaft (`y ∈ [38, 66]`), a backlit cool mist halo, and a shimmering cool reflection on the wet road.
+2. **True 3/4 Perspective & Foreground Depth:** Repositioned the camera lower and farther back at a ~52° 3/4 angle (`CAM_RO = (-17.5, 1.38, 10.5)`). The streetcar now spans ~38% of frame width with ~1.9× front-to-rear foreshortening toward the right vanishing point, framed by a foreground left lamp post, diagonal hanging overhead wires, and soft out-of-focus close rain drops.
+3. **Layered Cool Atmospheric Perspective:** Replaced the uniform warm haze with progressive cool blue-gray distance fog that steps cleanly across all 5 layers (sharp foreground → mid-left brick → hazy mid-distance glass → soft cool blue-gray right apartment tower → backlit misty CN Tower), while tightening streetlamp volumetric cones so they illuminate locally without washing out the left facade.
+4. **Streetcar Materials & True 3D Interior:** Added rounded edge bevels, roof HVAC shrouds/rails, recessed undercarriage & bogie wheel trucks, panel/door seams, rubber window gaskets, road-spray skirt grime, rain-streaked glossy clearcoat paint with Fresnel reflections and roof-edge rim light, plus an **analytic 3D parallax cabin interior** (receding dark ceiling with LED light strips, far-side windows opening to the night street, seats, yellow handrails, and passengers at two real 3D depth planes).
+5. **Physically Recessed Brick Buildings & Glass Towers:** Carved real 3D recessed window cavities with protruding stone sills and lintel headers into the left brick warehouse and low brick building, with deeper mortar relief, per-brick color variation, facade rain-grime streaks, wet specular tied to lamp proximity, and darker reflective mid/far glass towers with sparser, more irregular lit windows.
+6. **Lighting, Contact Shadows & Local Contrast:** Added analytic contact occlusion shadows under the streetcar, parked cars, curb, and warehouse base, warm upward puddle bounce light onto nearby lower surfaces, and sharper warm-vs-cool contrast (`%pure-black` dropped from `2.31%` to `0.39%`; `%clipped = 0.016%`).
+7. **Wet/Dry Road Variation & Rails:** Separated drier matte aggregate asphalt patches (`rough ≈ 0.44–0.56`) from mirror-wet standing puddles (`rough ≈ 0.028`) with stronger streetcar window reflections, a visible cool CN Tower reflection band, and specular wet steel rails that gleam under lamps/headlamps and go dark in shadow.
+
+---
+
+### What Is Still Weak
+- **Parked Cars on the Left:** Even with sloped hoods, raked cabins, recessed wheel wells, and contact shadows, they still read as simplified generic dark crossovers rather than detailed real vehicles (no headlights/grilles, mirrors, trim badges, or windshield interior detail).
+- **Front Streetcar Windshield & Destination Sign:** The front cab reads cleaner with the wiper blade and recessed amber LED matrix, but lacks a full 3D driver cabin seat/console and readable `"510 SPADINA"` typography.
+- **Overhead Catenary Support Rigging:** The catenary wires and wet glints read well, but lack pole-mounted insulators, tension arms, and guy-wire hardware where they attach to the buildings and street lamps.
+- **Right-Side Street Furniture & Midground Density:** The far-right mid-distance beyond the streetcar tail is sparser than the reference photo (no transit shelter, signage, distant traffic lights, or bare winter/rainy tree branches).
+
+---
+
+### What Is Limited by the Single-Pass Real-Time Procedural Approach
+- **True Multi-Bounce GI & Area-Light Shadows:** Lit apartment/brick windows and streetcar cabin windows do not cast physically shadowed area-light GI onto neighboring facades or wet surfaces; only the key streetlamps, headlamps, and coarse analytical puddle bounces do.
+- **Exact Wet Asphalt Reflections:** The wet road combines a 24-step coarse box-proxy reflection bounce with analytical stretched GGX light columns — it cannot mirror fine architectural recesses, thin overhead wires, or exact passenger silhouettes without doubling the primary raymarch cost.
+- **Post-Process Optical Bloom & Depth of Field:** True wide-kernel convolution bloom, anamorphic lens streaks, and physical bokeh require multipass ping-pong buffers (unavailable in a single-pass `mainImage` shader), so glows and close raindrops remain analytic approximations.
+- **Readable Text, Fine Foliage & Organic Assets:** Crisp lettering on signs/license plates, intricate bare street trees, and realistic human/vehicle geometry are fundamentally expensive in pure single-pass SDFs at 1080p real-time step budgets compared to rasterized meshes and textures.

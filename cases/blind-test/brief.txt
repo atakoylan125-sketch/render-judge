@@ -1,0 +1,17 @@
+Revise toronto_rain_night.glsl. Current result (preview_final.png) looks like flat cardboard. Compare it side by side with the reference photo and fix the points below in this order. Keep the step budgets, AA=1 for real time, and run bundle + check + a 1080p render after each major change. Show me before/after.
+
+1. CN TOWER MUST BE CLEARLY VISIBLE. Right now it is a faint ghost behind scaffolding and fog. Move the construction tower out of its line of sight or lower it. Place the CN Tower in an open gap between buildings, upper center, about 44% from the left, rising from behind the low glass building to the top of the frame like in the reference. The whole shaft, the pod, the radome and the antenna must read as a solid lit structure. The cloud deck may only wrap part of the lower shaft as thin mist and must never cover the pod. The tower's glow must be one of the brightest points in the frame and cast a faint reflection on the wet road. Add a small slow red aircraft beacon on the antenna.
+
+2. CAMERA AND DEPTH. Streetcar must NOT be parallel to the image plane. Use a 3/4 view like the reference: front nose closer and lower-left, body receding diagonally to the right toward a vanishing point, strong perspective foreshortening. Move the camera back and slightly lower so the streetcar fills about 35% of frame width. Add a foreground layer (wet curb, a lamp post, hanging wires crossing the frame, blurred rain drops) to create depth.
+
+3. ATMOSPHERIC PERSPECTIVE. Replace the uniform orange haze with distance-based fog that shifts color toward cool blue-gray the farther the object is. Each of the 5 layers must be clearly separated by lower contrast and lighter fog than the layer in front of it. Add backlit mist around the tower and street lamps with visible light cones.
+
+4. STREETCAR MATERIALS. Add rounded bevels on all edges, panel gaps, door seams, rubber window gaskets, a glossy clearcoat paint with Fresnel reflections of lamps and the street, rain beads and streaks on the body, a dark undercarriage with wheels, roof equipment, and grime near the lower edge. Windows: reflective glass layer plus a real interior with ceiling lights, seats, handrails and varied passengers, not a flat beige panel.
+
+5. BUILDINGS. Brick: visible mortar lines and per-brick color variation, wet specular only where lit. Windows must sit recessed with ledges and sills so they catch light, with varied blinds and varied brightness per window. Glass towers: dark with sky reflection and fewer, irregular lit windows. Add subtle dirt and streak noise on facades.
+
+6. LIGHT. Warm street lamps vs cool blue ambient and tower light. Add contact shadows and ambient occlusion where objects meet the ground, warm bounce light from lamps onto nearby surfaces, and rim light on the streetcar roof edges. Raise local contrast so the scene does not feel flat or uniformly dim.
+
+7. ROAD. Keep the rain ripples and reflections, but add roughness variation (drier asphalt patches vs puddles), stronger reflections of the streetcar windows and the tower glow, and clearer rail highlights.
+
+Target: believable high-end CGI still, not photorealism. At the end, list what improved, what is still weak, and which items are limited by procedural SDF.

@@ -2,7 +2,8 @@
 
 An independent judge for agent-built 3D worlds: shaders, Blender, Three.js, Unity or Unreal
 scenes, as stills or moving clips. The goal is a world that moves and behaves like the real
-one. Add it to your coding agent, and after the agent renders, the judge:
+one. After your agent renders, run the judge in a separate session (or a separate subagent),
+so the agent that made the work is not the one grading it. The judge:
 
 1. **Checks physics and motion**: does precipitation fall and travel, is wind shared, does
    light touch the surfaces near it, do reflections sit under their sources, do near things
@@ -24,12 +25,22 @@ It never builds the scene. The agent that made the work does not grade it.
 
 ## Why
 
-Agents verify that code compiles, not that the image looks right. In the test case in
-`cases/cn-tower`, the generating agent reported "0 errors, 0 warnings, visually verified"
-twice. In the second version the judge found 2 claimed features that are not in the frame
-at all, and 2 that exist only if you brighten or darken a crop (see
-`cases/cn-tower/proof_v2_claims.png`). The pattern: agents check that a feature exists in
-the code, not that a viewer can see it.
+Agents verify that code compiles, not that the image looks right. They check that a feature
+exists in the code, not that a viewer can see it. Two cases in this repo show what the judge
+does about that:
+
+**[Toronto A/B test](cases/toronto-ab):** two sessions of the same model built the same snowy
+street as one GLSL shader, with the same brief, reference, tools and prompts. Only one had the
+judge. The judge measured lifted shadows, its observation that no lamp lit anything exposed an
+inverted light test in the code, and it ranked what still read as a render, round by round.
+
+[![Without judge (top) vs. with render-judge (bottom)](cases/toronto-ab/media/ab_round7_poster.jpg)](cases/toronto-ab/media/ab_round7.mp4)
+
+**[Blind test](cases/blind-test):** given only the render, the brief and the building agent's
+own report, the judge checked 31 items and found 11 features the report claimed that are not in
+the frame, each checked at normal, brightened and darkened exposure.
+
+![Two false claims from the blind test](cases/blind-test/claims_card.png)
 
 ## Install
 
@@ -46,7 +57,7 @@ The measurement script needs Python 3 with `numpy`, `scipy` and `pillow`.
 
 ## Use
 
-Ask your agent, after it renders:
+After your agent renders, open a separate session (or subagent) with the judge and ask:
 
 > Judge this render with render-judge. Brief: `<prompt>`. Your own report: `<report>`.
 > Reference: `<photo>`.
@@ -71,7 +82,7 @@ python3 skills/render-judge/scripts/measure.py render.png --ref reference.png \
 skills/render-judge/
   SKILL.md                         workflow and hard rules
   references/audit-protocol.md     brief / delivered / claimed audit, evidence rules
-  references/realism-diagnosis.md  seven causes of the fake look, symptoms, severity
+  references/realism-diagnosis.md  eight causes of the fake look, symptoms, severity
   references/glsl-fixes.md         fixes per cause for GLSL shaders
   references/physics-checklist.md gravity, wind, light, reflections, parallax, loops, with real values
   references/weather-profiles.md  rain, snow, fog, night city, overcast, sunset: what must be true
@@ -79,6 +90,8 @@ skills/render-judge/
   scripts/measure.py               tone, detail, edges, depth, line direction, regions
   scripts/motion.py                particle travel vs jitter, speed, direction, flicker, loop seam
   templates/report.md              report format
+cases/toronto-ab/                  A/B test: same agent with and without the judge, videos and all reports
+cases/blind-test/                  judge vs. the agent's own report: 31 items, crops at three exposures
 cases/cn-tower/                    first test case: two shader versions and judge reports
 ```
 
@@ -88,6 +101,9 @@ cases/cn-tower/                    first test case: two shader versions and judg
   "far" region inflates its contrast). The judge must say when a number is unreliable.
 - A vision model can be lenient. The audit protocol forces evidence and anti-leniency checks,
   which reduces this but does not remove it. Calibrate by scoring a few results yourself.
+- `motion.py` can report snow as "in place" when flakes fall in layers at different speeds.
+  In the Toronto test the judge overrode it with a frame overlay every time. Check its verdict
+  against an overlay before trusting it.
 - Motion is measured from a few frames: it detects whether particles travel or jitter, their
   speed and direction, flicker and loop seams. It does not track individual objects.
 - The first domain pack is GLSL. Fixes for other tools (Blender, image models, video models)
@@ -96,6 +112,8 @@ cases/cn-tower/                    first test case: two shader versions and judg
 ## Credits
 
 GLSL fix names refer to the library in [gokayfem/shader-skills](https://github.com/gokayfem/shader-skills).
+The Toronto test was built with shader-skills, with materials adapted from
+[gokayfem/glsl-studies](https://github.com/gokayfem/glsl-studies) in its last round.
 
 ## License
 
