@@ -1,32 +1,38 @@
 # Render Judge report: {title}
 
-**Verdict:** SHIP | FIX THEN SHIP | REWORK. {one sentence why}
-
-## What I see (before reading the maker's report)
+## 0. What I see (before reading the brief or the maker's report)
 {five plain sentences: subject, framing, light, materials, atmosphere}
 
-## Derived consequences
+Objects I can point at: {list with place in frame}
 
-| Item in scene | Consequence | Status | Evidence | Fix |
-|---|---|---|---|---|
+## 1. Claims
+{N} claims: {a} from the brief, {b} from the maker's report, {c} derived.
+Not checkable: {vague items}
 
-## Physics and motion
-Frames judged: {n} at {dt} s steps. motion.py region: {roi}
+## 2. Claim audit (evidence first)
 
-| Rule | Status | Evidence (frames, region, measured vs expected) | Fix |
+| ID | Claim | Where I looked | Seen at NORMAL | Seen at LIFTED / DARKENED | Verdict |
+|---|---|---|---|---|---|
+| C1 | | | | | |
+
+Counts: {N} claims, {X} PASS, {Y} FAIL, {Z} UNREADABLE.
+
+## 3. Physical plausibility (independent of any claim)
+
+| Check | Where | Seen | Verdict |
 |---|---|---|---|
+| Light lands on surfaces (per source) | | | |
+| Shadows and contact | | | |
+| Gravity and accumulation | | | |
+| Perspective | | | |
+| Scale | | | |
+| Atmosphere and depth | | | |
+| Reflections | | | |
+| Motion | | | |
 
-## Brief audit
+## 4. Realism causes
 
-| # | Item (checkable) | Requested | Delivered | Maker claimed | Error type | Evidence |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-
-Summary: N items, X ok, Y execution errors, Z false claims, W prompt errors.
-
-## Realism diagnosis
-
-| Cause | Status | Where | What I see |
+| Cause | Where | What I see | Status |
 |---|---|---|---|
 | 1. Light | | | |
 | 2. Materials | | | |
@@ -37,15 +43,25 @@ Summary: N items, X ok, Y execution errors, Z false claims, W prompt errors.
 | 7. Color and tone | | | |
 | 8. Motion and physics | | | |
 
-## Fixes, in order of impact
-1. **{what}** in **{where}**: {how}. Next render should show: {check}.
+## 5. Error types (claims vs audit)
 
-## Version comparison (if two versions)
-| Item | Better in | Why |
-|---|---|---|
+| ID | Source | Verdict | Error type |
+|---|---|---|---|
 
-## Taste notes (not part of the brief)
+False claims: {n}. Not readable: {n}. Execution errors: {n}. Prompt errors: {n}. Missing consequences: {n}.
+
+## 6. Fixes, in order of impact
+1. **Symptom:** {what, where}. **Target:** {what the next render must show}. *Hint:* {optional}
+
+## 7. Version comparison (two versions only, anonymised, both orders)
+| Item | Order 1→2 | Order 2→1 | Survives? |
+|---|---|---|---|
+
+## 8. Taste notes (not part of the audit)
 {optional}
 
-## Measurements
-{key numbers from measure.py, with the reference value next to each}
+## 9. Measurements
+{key numbers from measure.py and exposures.py, with reference values}
+
+## Verdict
+SHIP | FIX THEN SHIP | REWORK. {one sentence why, pointing at the findings above}

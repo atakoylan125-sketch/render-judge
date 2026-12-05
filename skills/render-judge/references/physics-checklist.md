@@ -4,8 +4,8 @@ A still frame can hide most physics failures. Snow that jitters in place, light 
 flickers, a loop that jumps: none of these show in one frame. Judge motion from at least
 3 frames at known times (or a short clip), and run `scripts/motion.py` on them.
 
-For each rule: check it, mark `holds`, `breaks`, `not checkable` (with what would settle
-it), and write the fix.
+For each rule: write where you looked and what you saw, then the verdict `PASS`, `FAIL` or
+`UNREADABLE` (with what would settle it). Fixes are written in Stage 3.
 
 Numbers below are real-world values. Convert them to pixels with the scene scale
 (`--px-per-m`, estimated from an object of known size: a door is about 2 m, a car about
@@ -76,6 +76,6 @@ Measure: `motion.py --loop` compares the last frame with the first.
 
 ## Reporting
 
-In the report's motion section, list each rule you checked with: status, evidence (frame
-numbers, region, measured value vs expected), and one fix. Physics failures that a viewer
-notices within two seconds of playback are `severe`.
+List each rule you checked in the plausibility table: where, seen (frame numbers, region,
+measured value vs expected), verdict. Physics failures a viewer notices within two seconds
+of playback go near the top of the fixes.

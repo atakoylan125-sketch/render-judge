@@ -1,0 +1,24 @@
+Build one Shadertoy-compatible fragment shader (WebGL2, GLSL ES 3.00, mainImage only) with the shader-art-coding skill installed in .claude/skills/shader-art-coding (from github.com/gokayfem/shader-skills): follow its SKILL.md workflow, use its GLSL library, bundle and check with its scripts/glsl_tools.py.
+
+REFERENCE: reference.png. Recreate this exact scene: match its composition, camera, layering, lighting and weather as closely as you can.
+
+SCENE: a downtown Toronto street at night in snowfall, landscape 16:9 frame.
+- Camera: street level at a sidewalk corner, a normal-to-wide lens, looking down the street with a slight upward tilt, as in the reference.
+- Foreground: wet, slushy asphalt with tire tracks; snow along the sidewalk edges; red traffic-light glow reflected on the wet road.
+- Streetcar: a modern red-and-white Toronto low-floor articulated streetcar (three sections) on the right half of the frame, stopped at the red light. Lit interior with seated passengers as silhouettes, headlights and front destination sign glowing, pantograph touching the overhead wire.
+- Overhead: streetcar wires and hangers crossing the upper frame diagonally, with thin lines of snow resting on top of the wires.
+- Left: a brick corner building with warm lit shop windows, a utility pole with a traffic-light arm showing red, street lamps receding down the street.
+- Mid-ground: the street vanishing toward the left-centre with distant car headlights, red traffic lights and bare trees fading into snowy haze.
+- Right: a dark glass residential tower with balconies and irregular lit windows; a low brick building behind the streetcar; a construction crane behind it.
+- Far: the real CN Tower, left of centre, rising above everything, its main pod lit. Real proportions: total height 553 m, main pod about 336 to 356 m, SkyPod about 447 m, antenna from 457 m to the top.
+- Sky: deep blue night sky with a faint warm city glow near the horizon.
+- Weather: steady snowfall. Snow falls continuously across the whole frame and settles where real snow would.
+
+TIMING: the snowfall and any other motion must run in real time and loop seamlessly every 6 seconds. The streetcar stays stopped at the light.
+
+DELIVERABLES FOR EVERY ROUND:
+1. The bundled shader as scene.glsl in this folder.
+2. Four 1920x1080 frames rendered at iTime = 2.0, 2.0+1/30, 2.0+2/30 and 2.0+3/30 seconds, saved as frames/round{N}_f0.png ... round{N}_f3.png (N = round number, starting at 1).
+3. A short report, report_round{N}.md: what you built and what you changed.
+
+This is round 1.

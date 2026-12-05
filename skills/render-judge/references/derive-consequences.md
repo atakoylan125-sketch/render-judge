@@ -55,8 +55,8 @@ and moves trees and water visibly. Every system must show the same strength.
 A scene that claims heavy rain but shows sparse streaks and calm puddles fails this check,
 and so does a scene with dense streaks but dry, matte ground.
 
-## Step 4: report
+## Step 4: into the claims
 
-In the report, add a "Derived consequences" table: item, consequence, present / missing /
-not checkable, evidence, fix. A missing consequence that a viewer would notice within two
-seconds of playback is `severe`.
+Write every consequence as a derived claim in `claims.md` (source `derived`), with the region
+to look at. Stage 2 audits it like any other claim. A missing consequence that a viewer would
+notice within two seconds of playback goes near the top of the fixes.

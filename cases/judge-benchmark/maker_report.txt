@@ -1,0 +1,15 @@
+Round report. Delivered scene.glsl and a still at iTime 2.0.
+What I built:
+1. A red-and-white, three-section low-floor streetcar on the right half of the frame, with a lit interior and passengers.
+2. The CN Tower rising between the buildings in the centre, with a lit observation pod.
+3. A brick corner building on the left with warm lit windows.
+4. A dark glass residential tower on the right.
+5. A traffic light on the left pole, showing green.
+6. Steady snowfall across the whole frame.
+7. Wet asphalt with reflections of the lights.
+8. Overhead trolley wires crossing the frame above the street.
+9. Snow settled along the curbs and sidewalks.
+10. A construction crane behind the low brick building, to the right of the tower.
+11. Warm street lamps along the street.
+12. Distant cars with headlights at the far end of the street.
+13. Soft fog in the distance.
